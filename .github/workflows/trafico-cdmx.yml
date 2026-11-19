@@ -1,0 +1,36 @@
+name: Reporte de tráfico CDMX
+
+on:
+  schedule:
+    # Lunes a viernes 7:10 a.m. hora CDMX (13:10 UTC; CDMX no tiene horario de verano)
+    - cron: "10 13 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      origen:
+        description: "Origen (opcional, sobrescribe config.json)"
+        required: false
+      destino:
+        description: "Destino (opcional, sobrescribe config.json)"
+        required: false
+
+jobs:
+  reporte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r agente_trafico/requirements.txt
+      - name: Consultar tráfico
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ORIGEN: ${{ inputs.origen }}
+          DESTINO: ${{ inputs.destino }}
+        run: |
+          ARGS=()
+          [ -n "$ORIGEN" ] && ARGS+=(--origen "$ORIGEN")
+          [ -n "$DESTINO" ] && ARGS+=(--destino "$DESTINO")
+          python agente_trafico/agente.py "${ARGS[@]}" > reporte.md
+          cat reporte.md >> "$GITHUB_STEP_SUMMARY"

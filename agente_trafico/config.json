@@ -1,0 +1,12 @@
+{
+  "origen": "Polanco, Miguel Hidalgo, CDMX",
+  "destino": "Santa Fe, Álvaro Obregón, CDMX",
+  "medio_transporte": "auto",
+  "hora_llegada_deseada": "09:00",
+  "rutas_conocidas": [
+    "Periférico Sur → Av. Constituyentes → Av. Vasco de Quiroga",
+    "Paseo de la Reforma → Autopista México-Toluca (Constituyentes)",
+    "Av. Observatorio → Av. Tamaulipas → Santa Fe"
+  ],
+  "notas": "Prefiero evitar casetas. Si hay manifestaciones en Reforma, considerar Periférico."
+}
