@@ -3,6 +3,10 @@
   "destino": "PENDIENTE: dirección de la oficina",
   "medio_transporte": "auto",
   "hora_llegada_deseada": "09:00",
-  "rutas_conocidas": [],
-  "notas": "Prefiero evitar casetas."
+  "rutas_conocidas": [
+    "Por El Yaqui (Av. José María Castorena / Carlos Echánove) hacia Santa Fe",
+    "Carretera federal México-Toluca (libre, sin cuota)",
+    "Av. Juan Salvador Agraz (Santa Fe)"
+  ],
+  "notas": "No usar casetas ni autopistas de cuota (excluir Autopista México-Toluca de cuota y Supervía Poniente). Solo vías libres."
 }
